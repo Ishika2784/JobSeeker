@@ -1,0 +1,308 @@
+/* Full Page Wrapper */
+.auth-wrapper {
+  height: 100vh;
+  width: 100%;
+  background: #05070d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 🌊 Animated Wave Background */
+.wave-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at bottom, #2563eb, transparent 70%),
+    radial-gradient(circle at top, #9333ea, transparent 70%);
+  filter: blur(120px);
+  animation: waveMove 6s infinite alternate ease-in-out;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(-80px) translateY(40px);
+  }
+  100% {
+    transform: translateX(80px) translateY(-40px);
+  }
+}
+
+/* Glass Card */
+.auth-card {
+  width: 420px;
+  padding: 40px;
+  border-radius: 28px;
+  background: rgba(25, 25, 25, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  background: transparent;
+  color: gray;
+  font-weight: 600;
+}
+
+.auth-tabs .active {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+/* Title */
+.auth-card h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: white;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Inputs */
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: #2563eb;
+}
+
+/* Main Button */
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  background: white;
+  color: black;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  opacity: 0.85;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  font-size: 12px;
+  color: gray;
+  position: relative;
+}
+
+.divider span {
+  background: rgba(25, 25, 25, 0.9);
+  padding: 0 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  width: 35%;
+  top: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+
+/* Social Buttons */
+.social-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.social {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.social:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Bottom Text */
+.bottom-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: gray;
+}
+
+.bottom-text a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.bottom-text a:hover {
+  text-decoration: underline;
+}
+/* Role Selection Styles */
+.role-selection {
+  margin-bottom: 20px;
+}
+
+.role-label {
+  display: block;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.role-options {
+  display: flex;
+  gap: 12px;
+}
+
+.role-option {
+  flex: 1;
+  cursor: pointer;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.role-option:hover {
+  border-color: rgba(37, 99, 235, 0.5);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.role-option.active {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.15);
+}
+
+.role-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.role-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-icon {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.role-text h4 {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.role-text p {
+  color: #9ca3af;
+  font-size: 12px;
+  margin: 0;
+}
+
+.role-option.active .role-text h4 {
+  color: #60a5fa;
+}
+
+.role-option.active .role-icon {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* Error Message */
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Loading State */
+.main-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .auth-card {
+    width: 90%;
+    padding: 30px 20px;
+  }
+  
+  .role-options {
+    flex-direction: column;
+  }
+  
+  .role-content {
+    justify-content: center;
+    text-align: center;
+  }
+}

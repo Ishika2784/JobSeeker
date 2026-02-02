@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@layer base {
+  body {
+    font-family: "Inter", sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.parallax-slow {
+  transform: translateZ(0);
+  animation: parallax 20s linear infinite;
+}
+
+@keyframes parallax {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(15px); }
+  100% { transform: translateY(0px); }
+}
+
+
+
+
