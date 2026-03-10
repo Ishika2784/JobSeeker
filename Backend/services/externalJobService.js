@@ -1,25 +1,21 @@
-const axios = require('axios');
-const NodeCache = require('node-cache');
+const axios = require('axios');//act like messanger
+const NodeCache = require('node-cache');//temp memory
 
-// Cache configuration: 15 minutes TTL, check period every 10 minutes
 const cache = new NodeCache({ 
-  stdTTL: 900, // 15 minutes
+  stdTTL: 900, // standard time to live: 15 minutes
   checkperiod: 600, // 10 minutes
-  useClones: false 
+  useClones: false // we use this for direct refrences 
 });
 
 class ExternalJobService {
   constructor() {
     this.arbeitnowConfig = {
-      baseURL: 'https://www.arbeitnow.com/api',
+      baseURL: 'https://www.arbeitnow.com/api',//we dont have to call url again and again
       timeout: 10000 // 10 seconds timeout
     };
   }
 
-  /**
-   * Generate cache key for job search parameters
-   */
-  generateCacheKey(params) {
+  generateCacheKey(params) {  //job search parameters
     const { query, location, remote, page, limit } = params;
     return `jobs:arbeitnow:${query || 'all'}:${location || 'all'}:${remote ? 'remote' : 'all'}:${page || 1}:${limit || 10}`;
   }
@@ -42,7 +38,6 @@ class ExternalJobService {
 
       let jobs = response.data.data;
 
-      // Apply filters
       if (query) {
         jobs = jobs.filter(job => 
           job.title.toLowerCase().includes(query.toLowerCase()) ||
@@ -61,8 +56,7 @@ class ExternalJobService {
         jobs = jobs.filter(job => job.remote === true);
       }
 
-      // Apply pagination
-      const startIndex = (page - 1) * limit;
+      const startIndex = (page - 1) * limit;//paging
       const paginatedJobs = jobs.slice(startIndex, startIndex + limit);
       
       const normalizedJobs = paginatedJobs.map(job => this.normalizeArbeitnowJob(job));
@@ -77,11 +71,10 @@ class ExternalJobService {
       };
 
     } catch (error) {
-      console.error('❌ Arbeitnow API Error:', error.message);
+      console.error('Arbeitnow API Error:', error.message);
       
-      // If API fails, return mock data as fallback
       if (error.code === 'ECONNREFUSED' || error.code === 'ENOTFOUND') {
-        console.log('🔧 API connection failed, returning mock data');
+        console.log('API connection failed, returning mock data');
         return this.getMockArbeitnowData(params);
       }
       
@@ -89,14 +82,9 @@ class ExternalJobService {
     }
   }
 
-  /**
-   * Main search method with caching and fallback
-   */
   async searchJobs(params) {
     const cacheKey = this.generateCacheKey(params);
-    
-    // Try to get from cache first
-    const cachedResult = cache.get(cacheKey);
+    const cachedResult = cache.get(cacheKey);    // Try to get from cache first
     if (cachedResult) {
       return {
         ...cachedResult,

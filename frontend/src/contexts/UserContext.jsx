@@ -15,20 +15,18 @@ export const UserProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Initialize user from localStorage
     const storedUser = localStorage.getItem('user');
     const token = localStorage.getItem('token');
-    
+
     if (storedUser && token) {
       try {
         setUser(JSON.parse(storedUser));
-      } catch (error) {
-        console.error('Error parsing stored user:', error);
+      } catch {
         localStorage.removeItem('user');
         localStorage.removeItem('token');
       }
     }
-    
+
     setLoading(false);
   }, []);
 
@@ -56,11 +54,7 @@ export const UserProvider = ({ children }) => {
     isAuthenticated: !!user && !!localStorage.getItem('token'),
   };
 
-  return (
-    <UserContext.Provider value={value}>
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 };
 
 export { UserContext };

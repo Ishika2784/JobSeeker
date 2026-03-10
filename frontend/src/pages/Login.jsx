@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import api from "../services/api"; // ✅ axios instance
+import api from "../services/api"; 
 import "./login.css";
 
 export default function Login() {

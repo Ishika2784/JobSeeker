@@ -42,7 +42,7 @@ exports.getChatById = async (req, res) => {
     }
 
     // Verify user is participant
-    if (!chat.participants.includes(userId)) {
+    if (!chat.participants.some(p => p.toString() === userId)) {
       return res.status(403).json({ message: "Unauthorized to access this chat" });
     }
 
@@ -71,15 +71,15 @@ exports.getMessages = async (req, res) => {
       return res.status(404).json({ message: "Chat not found" });
     }
 
-    if (!chat.participants.includes(userId)) {
+    if (!chat.participants.some(p => p.toString() === userId)) {
       return res.status(403).json({ message: "Unauthorized to access this chat" });
     }
 
     const messages = await Message.find({
-      chatId: chatId,
+      chatId,
       isDeleted: false,
     })
-    .populate("senderId", "name profile.profileImage")
+    
     .populate("sender", "name profile.profileImage")
     .sort({ createdAt: -1 })
     .limit(limit)
@@ -148,14 +148,13 @@ exports.sendMessage = async (req, res) => {
       return res.status(404).json({ message: "Chat not found" });
     }
 
-    if (!chat.participants.includes(userId)) {
+    if (!chat.participants.some(p => p.toString() === userId)) {
       return res.status(403).json({ message: "Unauthorized to send message to this chat" });
     }
 
     // Create message
     const message = await Message.create({
       chatId: chatId,
-      senderId: userId,
       sender: userId,
       text: text.trim(),
       messageType: "text",
@@ -172,7 +171,7 @@ exports.sendMessage = async (req, res) => {
     
     // Increment unread count for the other participant
     if (otherParticipantRole === 'employer') {
-      chat.unreadCount.employer += 1;
+      chat.unreadCount = chat.unreadCount || { employer: 0, jobseeker: 0 };
     } else {
       chat.unreadCount.jobseeker += 1;
     }
@@ -182,7 +181,7 @@ exports.sendMessage = async (req, res) => {
 
     // Populate message for response
     const populatedMessage = await Message.findById(message._id)
-      .populate("senderId", "name profile.profileImage")
+
       .populate("sender", "name profile.profileImage");
 
     // Emit socket event (will be handled by socket.io)
@@ -234,7 +233,7 @@ exports.getChatByApplicationId = async (req, res) => {
     }
 
     // Verify user is participant
-    if (!chat.participants.includes(userId)) {
+    if (!chat.participants.some(p => p.toString() === userId)) {
       return res.status(403).json({ message: "Unauthorized to access this chat" });
     }
 

@@ -6,7 +6,7 @@ export default function SavedJobs() {
   const [savedJobs, setSavedJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  /* ================= FETCH SAVED JOBS ================= */
+  //FETCH SAVED JOBS 
   useEffect(() => {
     const fetchSavedJobs = async () => {
       try {
@@ -22,7 +22,7 @@ export default function SavedJobs() {
     fetchSavedJobs();
   }, []);
 
-  /* ================= REMOVE JOB ================= */
+  // Remove a saved job
   const handleRemove = async (jobId) => {
     try {
       const res = await api.delete(`/users/remove-job/${jobId}`);

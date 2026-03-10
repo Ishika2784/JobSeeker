@@ -7,10 +7,7 @@ export const featuredJobsKeys = {
   list: (limit) => [...featuredJobsKeys.all, 'list', limit],
 };
 
-/**
- * Hook to fetch featured jobs for landing page
- * Fetches latest jobs without authentication
- */
+//Hook to fetch featured jobs for landing page
 export const useFeaturedJobs = (limit = 5) => {
   return useQuery({
     queryKey: featuredJobsKeys.list(limit),
@@ -28,8 +25,8 @@ export const useFeaturedJobs = (limit = 5) => {
         return [];
       }
     },
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    cacheTime: 10 * 60 * 1000, // 10 minutes
+    staleTime: 5 * 60 * 1000, // 5 mins
+    cacheTime: 10 * 60 * 1000, // 10 mins
     retry: 2,
     refetchOnWindowFocus: false,
   });

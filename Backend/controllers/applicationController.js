@@ -91,7 +91,7 @@ exports.applyJob = async (req, res) => {
       canApply: true,
     });
   } catch (error) {
-    console.error("APPLY JOB ERROR 👉", error);
+    console.error("APPLY JOB ERROR ", error);
     res.status(500).json({ 
       message: "Failed to submit application",
       error: error.message 

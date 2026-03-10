@@ -137,9 +137,7 @@ export const useClearCache = () => {
   });
 };
 
-/**
- * Custom hook for external job search with debouncing
- */
+//waits for user to stop typing 
 export const useDebouncedExternalJobSearch = (searchParams, delay = 500) => {
   const [debouncedParams, setDebouncedParams] = useState(searchParams);
   
@@ -154,14 +152,11 @@ export const useDebouncedExternalJobSearch = (searchParams, delay = 500) => {
   return useExternalJobSearch(debouncedParams);
 };
 
-/**
- * Hook for infinite scroll external job search
- */
 export const useInfiniteExternalJobSearch = (searchParams) => {
   const { query, location, remote, limit = 10 } = searchParams;
   
   return useInfiniteQuery({
-    queryKey: [...externalJobKeys.search({ query, location, remote }), 'infinite'],
+    queryKey: [...externalJobKeys.search({ query, location, remote }), 'infinite'],//scrolling insta reel and fetch data in batches
     queryFn: async ({ pageParam = 1 }) => {
       const params = new URLSearchParams();
       if (query) params.append('query', query);
@@ -182,15 +177,13 @@ export const useInfiniteExternalJobSearch = (searchParams) => {
   });
 };
 
-/**
- * Utility function to format salary
- */
+//salary format
 export const formatExternalJobSalary = (job) => {
   if (!job.salaryMin && !job.salaryMax) {
     return 'Salary not disclosed';
   }
 
-  const currency = job.salaryCurrency || 'USD';
+  const currency = job.salaryCurrency || 'INR';
   const period = job.salaryPeriod === 'YEAR' ? '/year' : 
                  job.salaryPeriod === 'MONTH' ? '/month' : 
                  job.salaryPeriod === 'HOUR' ? '/hour' : '';
@@ -206,9 +199,7 @@ export const formatExternalJobSalary = (job) => {
   return 'Salary not disclosed';
 };
 
-/**
- * Utility function to format job posting date
- */
+//date
 export const formatExternalJobDate = (dateString) => {
   if (!dateString) return 'Date not available';
   

@@ -8,7 +8,6 @@ function Model({ mouse }) {
   const { scene } = useGLTF("/models/recruiting.glb");
   const ref = useRef();
 
-  // Auto-fit model: compute bounding box and scale/center
   useEffect(() => {
     if (!ref.current) return;
 
@@ -26,12 +25,9 @@ function Model({ mouse }) {
 
       ref.current.scale.setScalar(scale);
 
-      // re-center the model so it's grounded at y=0
       ref.current.position.sub(center.multiplyScalar(scale));
-      // lift slightly so it doesn't clip into ground
       ref.current.position.y += desiredSize * 0.05;
 
-      // Ensure color textures are interpreted in sRGB for correct PBR colors
       ref.current.traverse((obj) => {
         if (!obj.isMesh) return;
         const mat = obj.material;
@@ -45,7 +41,7 @@ function Model({ mouse }) {
             if (m.metalnessMap) m.metalnessMap.encoding = THREE.LinearEncoding;
             m.needsUpdate = true;
           } catch (err) {
-            // ignore per-material errors
+            
           }
         });
       });

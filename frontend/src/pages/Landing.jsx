@@ -19,7 +19,7 @@ import Mobile3DFallback from "../components/Mobile3DFallback";
 import ParticlesBackground from "../components/ParticlesBackground";
 import { useFeaturedJobs, useJobCategories } from "../hooks/useFeaturedJobs";
 import { useProtectedRedirect } from "../utils/protectedRedirect";
-
+import { useUser } from "../contexts/UserContext";
 // Category icons mapping
 const categoryIcons = {
   'marketing': ArrowTrendingUpIcon,
@@ -33,7 +33,7 @@ export default function Landing() {
   const navigate = useNavigate();
   const { isAuthenticated, loading, user } = useProtectedRedirect();
   const [isDesktop, setIsDesktop] = useState(false);
-
+  const { logout } = useUser();
   // Fetch data with error handling
   const { data: featuredJobs, isLoading: jobsLoading, error: jobsError } = useFeaturedJobs(5);
   const { data: categories, isLoading: categoriesLoading, error: categoriesError } = useJobCategories();
@@ -133,7 +133,7 @@ export default function Landing() {
 
   return (
     <main className="relative min-h-screen text-white overflow-hidden">
-      {/* ✅ Animated Particle Background */}
+      {/*Animated Particle Background */}
       <ParticlesBackground />
 
       {/* ================= NAVBAR ================= */}
@@ -151,7 +151,7 @@ export default function Landing() {
           {/* MENU */}
           <nav className="hidden md:flex gap-8 text-sm text-gray-300">
             
-            {/* ✅ HOME CLICKABLE */}
+            {/* HOME CLICKABLE */}
             <span
               onClick={() => navigate("/")}
               className="hover:text-white cursor-pointer transition"
@@ -167,7 +167,7 @@ export default function Landing() {
               Jobs
             </span>
 
-            {/* ✅ Companies */}
+            {/*Companies */}
             <span
               onClick={() => navigate("/companies")}
               className="hover:text-white cursor-pointer transition"
@@ -175,7 +175,7 @@ export default function Landing() {
               Companies
             </span>
 
-            {/* ✅ Blog */}
+            {/* Blog */}
             <span
               onClick={() => navigate("/blog")}
               className="hover:text-white cursor-pointer transition"
@@ -186,20 +186,31 @@ export default function Landing() {
 
           {/* ACTION BUTTONS */}
           <div className="flex gap-3">
-            <button
-              onClick={() => navigate("/login")}
-              className="px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition"
-            >
-              Login
-            </button>
+  {user ? (
+    <button
+      onClick={logout}
+      className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 transition shadow-md"
+    >
+      Logout
+    </button>
+  ) : (
+    <>
+      <button
+        onClick={() => navigate("/login")}
+        className="px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition"
+      >
+        Login
+      </button>
 
-            <button
-              onClick={() => navigate("/register")}
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 transition shadow-md"
-            >
-              Get Started
-            </button>
-          </div>
+      <button
+        onClick={() => navigate("/register")}
+        className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 transition shadow-md"
+      >
+        Get Started
+      </button>
+    </>
+  )}
+</div>
         </div>
       </header>
 
@@ -266,7 +277,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ================= TRUSTED COMPANIES ================= */}
+      {/* TRUSTED COMPANIES  */}
       <section className="py-12 border-t border-white/10">
         <h3 className="text-center text-gray-400 text-sm mb-8">
           Trusted by top companies
@@ -281,7 +292,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ================= CATEGORIES ================= */}
+      {/*CATEGORIES*/}
       <section className="max-w-7xl mx-auto px-6 py-20">
         <h2 className="text-3xl font-bold mb-10 text-center">
           Popular Categories
@@ -335,7 +346,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ================= FEATURED JOBS PREVIEW ================= */}
+      {/*FEATURED JOBS PREVIEW  */}
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="flex items-center justify-between mb-12">
           <div>

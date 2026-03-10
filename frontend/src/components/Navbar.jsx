@@ -22,7 +22,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="w-full bg-neutral-900 text-white px-8 py-4 flex justify-between items-center shadow-lg border-b border-white/10">
+    <nav className=" sticky top-0 z-50 w-full bg-neutral-900 text-white px-8 py-4 flex justify-between items-center shadow-lg border-b border-white/10">
       
       {/* LEFT LOGO */}
       <h1

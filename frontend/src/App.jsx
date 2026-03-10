@@ -37,11 +37,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Intro />} />
       <Route path="/intro" element={<Intro />} />
-
-      {/* 🌐 Public Landing Page */}
       <Route path="/landing" element={<Landing />} />
 
-      {/* 🔓 Public Auth */}
       <Route
         path="/login"
         element={
@@ -60,7 +57,6 @@ export default function App() {
         }
       />
 
-      {/* 🏠 Shared Dashboard */}
       <Route
         path="/home"
         element={
@@ -70,7 +66,6 @@ export default function App() {
         }
       />
 
-      {/* 🧑‍💼 Employer only */}
       <Route
         path="/create-job"
         element={
@@ -97,8 +92,7 @@ export default function App() {
           </RoleRoute>
         }
       />
-
-      {/* 👨‍💻 Jobseeker Jobs (restored as main jobs route) */}
+  {/* 👨‍💻 Jobseeker Jobs (restored as main jobs route) */}
       <Route
         path="/jobs"
         element={
@@ -107,11 +101,7 @@ export default function App() {
           </RoleRoute>
         }
       />
-
-      {/* 🌐 Public Jobs Page (alternative route) */}
       <Route path="/browse-jobs" element={<PublicJobs />} />
-
-      {/* 👨‍💻 Jobseeker Dashboard (alternative route) */}
       <Route
         path="/jobseeker/jobs"
         element={
@@ -130,7 +120,6 @@ export default function App() {
         }
       />
 
-      {/* 📄 Job Details - accessible to both roles */}
       <Route
         path="/jobs/:id"
         element={
@@ -140,7 +129,6 @@ export default function App() {
         }
       />
 
-      {/* 👤 Profile Routes */}
       <Route
         path="/profile"
         element={
@@ -168,7 +156,6 @@ export default function App() {
         }
       />
 
-      {/* 💬 Chat Routes */}
       <Route
         path="/chat"
         element={
@@ -257,10 +244,6 @@ export default function App() {
   }
 />
 
-
-
-
-      {/* 🌍 EXTRA PUBLIC PAGES */}
       <Route path="/companies" element={<Companies />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/privacy" element={<Privacy />} />
@@ -269,8 +252,6 @@ export default function App() {
       <Route path="/blog/:id" element={<BlogArticle />} />
       <Route path="/company/:id" element={<CompanyPage />} />
       <Route path="/admin/verify" element={<AdminVerify />} />
-
-      {/* 🚫 404 */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

@@ -11,9 +11,6 @@ export const chatKeys = {
   messages: (chatId) => [...chatKeys.all, 'messages', chatId],
 };
 
-/**
- * Hook to get all chats for the current user
- */
 export const useChats = () => {
   return useQuery({
     queryKey: chatKeys.list(),
@@ -26,9 +23,9 @@ export const useChats = () => {
   });
 };
 
-/**
- * Hook to get messages for a specific chat
- */
+
+//specific chat
+ 
 export const useMessages = (chatId) => {
   return useQuery({
     queryKey: chatKeys.messages(chatId),
@@ -41,9 +38,9 @@ export const useMessages = (chatId) => {
   });
 };
 
-/**
- * Hook to send a message
- */
+
+ // Hook to send a message
+ 
 export const useSendMessage = () => {
   const queryClient = useQueryClient();
 
