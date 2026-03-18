@@ -1,10 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../contexts/UserContext';
 
-/**
- * Custom hook for protected redirects
- * Redirects to login if not authenticated, otherwise to target route
- */
+ //Custom hook for protected redirects
+ // Redirects to login if not authenticated, otherwise to target route
 export const useProtectedRedirect = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated, loading } = useUser();
@@ -38,9 +36,9 @@ export const useProtectedRedirect = () => {
   };
 };
 
-/**
- * Utility function to check authentication status (without hooks)
- */
+
+// Utility function to check authentication status (without hooks)
+ 
 export const isUserAuthenticated = () => {
   try {
     const token = localStorage.getItem('token');
